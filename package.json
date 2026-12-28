@@ -1,0 +1,115 @@
+{
+  "name": "code-uml",
+  "displayName": "Code UML",
+  "description": "Interactive UML diagrams of the functions and classes in a file or project, and how they call each other.",
+  "version": "0.1.0",
+  "publisher": "local",
+  "license": "MIT",
+  "private": true,
+  "main": "./src/extension.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./extension": "./src/extension.js"
+  },
+  "bin": {
+    "code-uml": "./src/cli.js"
+  },
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=18"
+  },
+  "categories": [
+    "Visualization",
+    "Programming Languages"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "package": "vsce package --allow-missing-repository -o code-uml.vsix"
+  },
+  "dependencies": {
+    "elkjs": "^0.12.2",
+    "tree-sitter-wasms": "^0.1.13",
+    "web-tree-sitter": "^0.24.7"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^4.1.1"
+  },
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "codeUml.file",
+        "title": "Diagram This File",
+        "category": "Code UML",
+        "icon": "$(type-hierarchy)"
+      },
+      {
+        "command": "codeUml.function",
+        "title": "Diagram Function at Cursor",
+        "category": "Code UML"
+      },
+      {
+        "command": "codeUml.project",
+        "title": "Diagram Project",
+        "category": "Code UML"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "codeUml.file",
+        "key": "ctrl+alt+u",
+        "mac": "cmd+alt+u",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "codeUml.file",
+          "group": "navigation",
+          "when": "resourceExtname =~ /^\\.(js|jsx|mjs|cjs|ts|mts|cts|tsx|py|pyw|java|cs|c|cpp|cc|cxx|hpp|hh|hxx|h|ino|go|rs|php|rb|rake|kt|kts|swift|vue|svelte|html|htm)$/i"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "codeUml.function",
+          "group": "z_codeUml@1",
+          "when": "resourceExtname =~ /^\\.(js|jsx|mjs|cjs|ts|mts|cts|tsx|py|pyw|java|cs|c|cpp|cc|cxx|hpp|hh|hxx|h|ino|go|rs|php|rb|rake|kt|kts|swift|vue|svelte|html|htm)$/i"
+        },
+        {
+          "command": "codeUml.file",
+          "group": "z_codeUml@2",
+          "when": "resourceExtname =~ /^\\.(js|jsx|mjs|cjs|ts|mts|cts|tsx|py|pyw|java|cs|c|cpp|cc|cxx|hpp|hh|hxx|h|ino|go|rs|php|rb|rake|kt|kts|swift|vue|svelte|html|htm)$/i"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "codeUml.file",
+          "group": "z_codeUml@1",
+          "when": "!explorerResourceIsFolder && resourceExtname =~ /^\\.(js|jsx|mjs|cjs|ts|mts|cts|tsx|py|pyw|java|cs|c|cpp|cc|cxx|hpp|hh|hxx|h|ino|go|rs|php|rb|rake|kt|kts|swift|vue|svelte|html|htm)$/i"
+        },
+        {
+          "command": "codeUml.project",
+          "group": "z_codeUml@2",
+          "when": "explorerResourceIsFolder"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Code UML",
+      "properties": {
+        "codeUml.maxFiles": {
+          "type": "number",
+          "default": 3000,
+          "minimum": 1,
+          "description": "Most source files to read in one project."
+        },
+        "codeUml.refreshOnSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Update an open diagram when you save a source file in it."
+        }
+      }
+    }
+  }
+}

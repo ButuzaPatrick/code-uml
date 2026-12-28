@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+{{CSP}}
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}} · Code UML</title>
+<style>{{STYLE}}</style>
+</head>
+<body>
+<header id="bar">
+  <div class="seg" role="tablist" aria-label="View">
+    <button role="tab" data-mode="project">Project</button>
+    <button role="tab" data-mode="file">File</button>
+    <button role="tab" data-mode="function">Function</button>
+  </div>
+  <div id="where"></div>
+  <span class="grow"></span>
+  <button id="expand" class="btn"></button>
+  <button id="out" class="btn icon" title="Zoom out" aria-label="Zoom out">−</button>
+  <button id="fit" class="btn" title="Fit to window (F)">Fit</button>
+  <button id="in" class="btn icon" title="Zoom in" aria-label="Zoom in">+</button>
+  <button id="svg" class="btn">Save SVG</button>
+  <button id="png" class="btn">Save PNG</button>
+  <button id="theme" class="btn">Theme</button>
+</header>
+<main>
+  <nav id="side">
+    <input id="search" type="search" placeholder="Find a function or class  ( / )" aria-label="Find a function or class" spellcheck="false">
+    <div id="tree"></div>
+  </nav>
+  <section id="stage">
+    <svg id="canvas" xmlns="http://www.w3.org/2000/svg"><g id="world"></g></svg>
+    <div id="legend" aria-label="Relationships shown"></div>
+    <div id="busy" role="status" hidden>Arranging…</div>
+    <div id="note" role="status" hidden></div>
+  </section>
+  <aside id="info"></aside>
+</main>
+{{SCRIPTS}}
+</body>
+</html>

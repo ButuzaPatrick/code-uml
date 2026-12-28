@@ -1,0 +1,12 @@
+.preview/**
+samples/**
+test/**
+*.vsix
+.gitignore
+package-lock.json
+node_modules/.bin/**
+node_modules/elkjs/lib/elk-worker*
+node_modules/elkjs/lib/*.d.ts
+node_modules/web-tree-sitter/lib/**
+node_modules/tree-sitter-wasms/out/*.wasm
+!node_modules/tree-sitter-wasms/out/tree-sitter-{javascript,typescript,tsx,python,java,c_sharp,c,cpp,go,rust,php,ruby,kotlin,swift}.wasm
